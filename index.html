@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="mi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ako Kāinga</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14161C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ako Kāinga">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14161C;
+    --bg2:#1E212B;
+    --bg3:#262A38;
+    --ink:#F1EDE3;
+    --ink-dim:#B9B4A6;
+    --red:#C1442E;
+    --gold:#E8B94A;
+    --teal:#2C8C7C;
+    --purple:#7A5FB0;
+    --sky:#4F86C6;
+    --moon:#8C8CA8;
+    --radius:22px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 8%, rgba(122,95,176,0.18), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(44,140,124,0.16), transparent 45%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Atkinson Hyperlegible', sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:20px;
+  }
+  h1,h2,h3,.display{font-family:'Atkinson Hyperlegible', sans-serif; font-weight:700;}
+  .app{ width:100%; max-width:640px; }
+  .card{
+    background:var(--bg2);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+    border:1px solid rgba(241,237,227,0.06);
+  }
+  .center{text-align:center;}
+  .muted{color:var(--ink-dim);}
+  button{ font-family:'Atkinson Hyperlegible', sans-serif; font-weight:700; cursor:pointer; border:none; outline:none; }
+  .btn-primary{
+    background:var(--red); color:var(--ink); font-size:20px; font-weight:700;
+    padding:16px 28px; border-radius:16px; width:100%;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .btn-primary:active{transform:scale(0.97); filter:brightness(0.92);}
+  .btn-ghost{ background:transparent; color:var(--ink-dim); font-size:15px; padding:10px; text-decoration:underline; }
+  input[type=text]{
+    width:100%; font-family:'Atkinson Hyperlegible', sans-serif; font-size:20px;
+    padding:14px 16px; border-radius:14px; border:2px solid var(--bg3); background:var(--bg); color:var(--ink);
+  }
+  input[type=text]:focus{border-color:var(--gold);}
+
+  .mascot-row{ display:flex; align-items:flex-start; gap:12px; margin-bottom:18px; }
+  .mascot{ font-size:44px; line-height:1; }
+  .bubble{
+    background:var(--bg3); border-radius:16px 16px 16px 4px; padding:12px 16px;
+    font-size:15px; color:var(--ink); flex:1;
+  }
+
+  .logo{ font-size:15px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:4px; }
+  .greeting{font-size:30px; font-weight:700; margin:0 0 4px;}
+  .subgreeting{margin:0 0 22px; color:var(--ink-dim); font-size:16px;}
+
+  .trail-wrap{margin:18px 0 22px;}
+  .trail-svg{width:100%; height:auto; display:block;}
+  .stat-row{display:flex; gap:12px; margin-bottom:22px;}
+  .stat{ flex:1; background:var(--bg3); border-radius:16px; padding:14px 10px; text-align:center; }
+  .stat .num{font-size:26px; font-weight:800; font-family:'Baloo 2';}
+  .stat .lbl{font-size:12px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:1px;}
+  .stat.gold .num{color:var(--gold);}
+  .stat.teal .num{color:var(--teal);}
+  .stat.purple .num{color:var(--purple);}
+
+  .done-banner{
+    background:linear-gradient(135deg, var(--teal), #1e6155);
+    border-radius:16px; padding:18px; margin-bottom:18px; text-align:center;
+  }
+  .done-banner .big{font-size:40px; margin-bottom:4px;}
+  .done-banner h3{margin:0 0 4px; font-size:20px;}
+  .done-banner p{margin:0; font-size:14px; opacity:0.9;}
+
+  .mini-mascot{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    font-size:13px; color:var(--ink-dim); margin-bottom:10px; opacity:0.85;
+  }
+  .mini-mascot span{ font-family:'Atkinson Hyperlegible', sans-serif; }
+
+  .progress-dots{display:flex; gap:8px; justify-content:center; margin-bottom:18px;}
+  .dot{width:10px; height:10px; border-radius:50%; background:var(--bg3);}
+  .dot.active{background:var(--gold);}
+  .dot.filled{background:var(--teal);}
+
+  .kaupapa-tag{
+    display:inline-block; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    padding:6px 14px; border-radius:999px; margin-bottom:10px;
+  }
+  .tag-panui{background:rgba(200,68,46,0.2); color:#E88A76;}
+  .tag-tuhi{background:rgba(122,95,176,0.25); color:#C6B4EA;}
+  .tag-pangarau{background:rgba(44,140,124,0.25); color:#7FD1BF;}
+  .tag-whakapapa{background:rgba(232,185,74,0.22); color:#F4D48C;}
+  .tag-atua{background:rgba(79,134,198,0.24); color:#A8CBF0;}
+  .tag-maramataka{background:rgba(140,140,168,0.28); color:#D3D3E4;}
+
+  .intro-line{ text-align:center; color:var(--ink-dim); font-size:14px; margin-bottom:14px; }
+  .prompt-word{ font-size:38px; font-weight:700; font-family:'Atkinson Hyperlegible', sans-serif; text-align:center; margin:6px 0 4px; }
+  .prompt-sub{text-align:center; color:var(--ink-dim); margin-bottom:22px; font-size:15px;}
+  .dot-row{font-size:36px; text-align:center; letter-spacing:6px; margin:6px 0 20px;}
+
+  .options-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .options-grid .opt:last-child:nth-child(odd){ grid-column: 1 / -1; max-width:260px; margin:0 auto; }
+  .cue-word{ color:var(--gold); text-decoration:underline; text-underline-offset:3px; font-weight:800; }
+  .opt{
+    background:var(--bg3); border-radius:16px; padding:16px 10px; text-align:center; font-size:28px;
+    color:var(--ink); border:3px solid transparent;
+    transition:transform .1s ease, border-color .15s ease, background .15s ease;
+  }
+  .opt.text-opt{ font-size:18px; font-family:'Atkinson Hyperlegible'; font-weight:700; padding:18px 10px; }
+  .opt small{display:block; font-family:'Atkinson Hyperlegible'; font-size:13px; color:var(--ink-dim); margin-top:4px; font-weight:400;}
+  .opt:active{transform:scale(0.96);}
+  .opt.correct{background:rgba(44,140,124,0.35); border-color:var(--teal); animation:pop .35s ease;}
+  .opt.wrong{background:rgba(200,68,46,0.3); border-color:var(--red);}
+  .opt.disabled{pointer-events:none; opacity:0.55;}
+  @keyframes pop{ 0%{transform:scale(1);} 45%{transform:scale(1.12);} 100%{transform:scale(1);} }
+
+  .feedback{ margin-top:16px; text-align:center; font-size:17px; font-weight:700; min-height:26px; }
+  .feedback.ok{color:var(--teal);}
+  .feedback.no{color:#E88A76;}
+  .next-btn{margin-top:18px;}
+  .stars-earned{font-size:56px; text-align:center; margin:10px 0;}
+  .settings-link{ text-align:center; margin-top:14px; font-size:13px; }
+
+  @media (max-width:400px){
+    .prompt-word{font-size:32px;}
+    .opt{font-size:22px; padding:13px 8px;}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+/* ===================== CONTENT BANKS ===================== */
+const PANUI_BANK = [
+  {passage:'I te ata, ka oho a Mere. Ka horoi ia i ōna niho, kātahi ka kai parakuihi.', questions:[
+    {question:'He aha te mahi tuatahi a Mere?', correct:'Ka oho', opts:['Ka oho','Ka horoi niho','Ka kai parakuihi','Ka moe']},
+    {question:'He aha tā Mere i mahi ai i muri i te horoi niho?', correct:'Ka kai parakuihi', opts:['Ka kai parakuihi','Ka oho','Ka moe','Ka kaukau']},
+  ]},
+  {passage:'Ka rere te manu ki runga i te rākau. Kātahi ka waiata te manu i tana waiata reka.', questions:[
+    {question:'Kei hea te manu e noho ana?', correct:'Ki runga i te rākau', opts:['Ki runga i te rākau','Ki roto i te wai','Ki runga i te whare','Ki raro i te whenua']},
+    {question:'He aha tā te manu i mahi ai i muri i tana rerenga?', correct:'I waiata', opts:['I waiata','I moe','I kai','I oma']},
+  ]},
+  {passage:'I te wā e ua ana, ka noho a Hēmi ki roto i te whare. Ka pānui pukapuka ia, ā, ka harikoa hoki.', questions:[
+    {question:'He aha tā Hēmi i mahi ai i te wā e ua ana?', correct:'I pānui pukapuka', opts:['I pānui pukapuka','I kaukau','I oma ki waho','I moe']},
+    {question:'I pēhea a Hēmi i a ia e pānui pukapuka ana?', correct:'I harikoa', opts:['I harikoa','I pōuri','I riri','I mataku']},
+  ]},
+  {passage:'E rua ngā tuakana o Ana, ko Hine rāua ko Kiri. Ko Ana te teina o rāua tokorua.', questions:[
+    {question:'E hia ngā tuakana o Ana?', correct:'E rua', opts:['E rua','E toru','Kotahi','Kāore']},
+    {question:'Ko wai ngā tuakana o Ana?', correct:'Ko Hine rāua ko Kiri', opts:['Ko Hine rāua ko Kiri','Ko Mere rāua ko Ana','Ko Tame rāua ko Hēmi','Ko Nia anake']},
+  ]},
+  {passage:'Ka eke a Tame ki runga i tana pahikara ki te kura. I te taenga atu, ka tūtaki ia ki ōna hoa.', questions:[
+    {question:'I haere pēhea a Tame ki te kura?', correct:'I eke pahikara', opts:['I eke pahikara','I oma','I eke waka','I hīkoi noa']},
+    {question:'I aha a Tame i te taenga atu?', correct:'I tūtaki ki ōna hoa', opts:['I tūtaki ki ōna hoa','I kai parakuihi','I moe','I hoki ki te kāinga']},
+  ]},
+  {passage:'E hīkoi ana a Kiri rāua ko tōna pāpā i te maunga. Ka kite rāua i ētahi manu, ā, ka whakarongo ki ō rātau waiata.', questions:[
+    {question:'Kei hea a Kiri rāua ko tōna pāpā?', correct:'Kei te maunga', opts:['Kei te maunga','Kei te moana','Kei te kura','Kei te toa']},
+    {question:'He aha tā rāua i kite ai?', correct:'He manu', opts:['He manu','He ika','He kurī','He motokā']},
+  ]},
+  {passage:'I te pō, ka kite a Nia i ngā whetū e piata ana i te rangi. I harikoa tōna ngākau.', questions:[
+    {question:'Nōnahea a Nia i kite ai i ngā whetū?', correct:'I te pō', opts:['I te pō','I te ata','I te awatea','I te ahiahi']},
+    {question:'I pēhea a Nia i a ia e kite ana i ngā whetū?', correct:'I harikoa', opts:['I harikoa','I pōuri','I riri','I mataku']},
+  ]},
+  {passage:'Ka mahi ngātahi a Mere rāua ko Ana ki te whakapai i tō rāua ruma. I oti pai te mahi, ā, ka harikoa rāua.', questions:[
+    {question:'I aha a Mere rāua ko Ana?', correct:'I whakapai i tō rāua ruma', opts:['I whakapai i tō rāua ruma','I kai parakuihi','I pānui pukapuka','I moe']},
+    {question:'I pēhea rāua i te otinga o te mahi?', correct:'I harikoa', opts:['I harikoa','I pōuri','I riri','I ngenge']},
+  ]},
+];
+
+// Simplified to 3 tense markers (Kei te / I / Ka) with the time-cue word marked *like this* for highlighting
+const TUHI_BANK = [
+  {sentence:'___ kai a Mere *ināianei*.', correct:'Kei te', opts:['Kei te','I','Ka']},
+  {sentence:'___ haere ia ki te kura *inanahi*.', correct:'I', opts:['I','Kei te','Ka']},
+  {sentence:'___ tae mai ia *āpōpō*.', correct:'Ka', opts:['Ka','I','Kei te']},
+  {sentence:'___ tākaro ngā tamariki i te papa tākaro *ināianei*.', correct:'Kei te', opts:['Kei te','I','Ka']},
+  {sentence:'___ kai mātou i te tina *inanahi*.', correct:'I', opts:['I','Kei te','Ka']},
+  {sentence:'___ tū he hui *ā te wiki e heke mai nei*.', correct:'Ka', opts:['Ka','I','Kei te']},
+  {sentence:'___ mahi a Pāpā i te whare *ināianei*.', correct:'Kei te', opts:['Kei te','I','Ka']},
+  {sentence:'___ noho mātou i te moana *i tērā tau*.', correct:'I', opts:['I','Kei te','Ka']},
+];
+
+function reoNumber(n){
+  const ones=['','tahi','rua','toru','whā','rima','ono','whitu','waru','iwa'];
+  if(n<=0) return 'kore';
+  if(n===100) return 'kotahi rau';
+  if(n<10) return ones[n];
+  if(n===10) return 'tekau';
+  if(n<20) return 'tekau mā ' + ones[n-10];
+  const tensDigit = Math.floor(n/10), onesDigit = n%10;
+  const tensWord = ones[tensDigit] + ' tekau';
+  return onesDigit===0 ? tensWord : tensWord + ' mā ' + ones[onesDigit];
+}
+
+const MATHS_BANK = [
+  {type:'add2', a:23, b:14},
+  {type:'add2', a:35, b:22},
+  {type:'add2', a:41, b:18},
+  {type:'add2', a:26, b:33},
+  {type:'add2', a:47, b:25},
+  {type:'add2', a:52, b:19},
+  {type:'subtract', a:45, b:18},
+  {type:'subtract', a:60, b:24},
+  {type:'subtract', a:37, b:15},
+  {type:'subtract', a:82, b:37},
+  {type:'subtract', a:50, b:13},
+  {type:'multiply', a:2, b:6},
+  {type:'multiply', a:5, b:4},
+  {type:'multiply', a:10, b:7},
+  {type:'multiply', a:2, b:9},
+  {type:'multiply', a:5, b:8},
+  {type:'multiply', a:10, b:3},
+  {type:'skip', seq:[5,10,15,'?',25], correct:20},
+  {type:'skip', seq:[2,4,6,'?',10], correct:8},
+  {type:'skip', seq:[10,20,'?',40,50], correct:30},
+  {type:'skip', seq:[10,20,30,'?',50], correct:40},
+  {type:'numword', n:47},
+  {type:'numword', n:23},
+  {type:'numword', n:68},
+  {type:'numword', n:34},
+  {type:'word', text:'E rua tekau mā rima ngā panana a Hana. Ka hokona atu e ia e tekau. E hia ngā panana kua toe?', answer:15},
+  {type:'word', text:'E whā ngā kete, ā, e whitu ngā āporo kei roto i ia kete. E hia ngā āporo katoa?', answer:28},
+  {type:'word', text:'E rima tekau ngā tāra i a Mere i te tīmatanga. I whakapaua e ia ngā tāra e tekau mā waru. E hia ngā tāra kei a ia ināianei?', answer:32},
+  {type:'word', text:'E toru ngā pouaka, ā, e rima ngā panana kei roto i ia pouaka. E hia ngā panana katoa?', answer:15},
+];
+
+// Te Aho Matua: Ngā Iwi — tō ake pepeha, e toru ngā marae:
+// Ngāpeke (consolidating — weighted higher), Rōmai me Huria (e ako hou ana)
+const NGAPEKE_SET = [
+  {marae:'Ngāpeke — Ngāti Pūkenga', line:'Ko ___ te waka', correct:'Mātaatua', opts:['Mātaatua','Takitimu','Tainui','Te Arawa']},
+  {marae:'Ngāpeke — Ngāti Pūkenga', line:'Ko ___ te maunga', correct:'Kopukairoa', opts:['Kopukairoa','Mauao','Mangatawa','Ruapehu']},
+  {marae:'Ngāpeke — Ngāti Pūkenga', line:'Ko ___ te awa', correct:'Waitao', opts:['Waitao','Kopurererua me Waikareao','Kaituna','Waikato']},
+  {marae:'Ngāpeke — Ngāti Pūkenga', line:'Ko ___ te marae', correct:'Te Whetū o te Rangi', opts:['Te Whetū o te Rangi','Rōmai','Huria','Matapihi']},
+  {marae:'Ngāpeke — Ngāti Pūkenga', line:'Ko ___ te iwi', correct:'Ngāti Pūkenga', opts:['Ngāti Pūkenga','Ngāti Ranginui','Ngāi Te Rangi','Tainui']},
+];
+const ROMAI_SET = [
+  {marae:'Rōmai — Ngāi Te Rangi', line:'Ko ___ te waka', correct:'Mātaatua', opts:['Mātaatua','Takitimu','Tainui','Kurahaupō']},
+  {marae:'Rōmai — Ngāi Te Rangi', line:'Ko ___ te maunga', correct:'Mangatawa', opts:['Mangatawa','Mauao','Ruapehu','Taranaki']},
+  {marae:'Rōmai — Ngāi Te Rangi', line:'Ko ___ te awa', correct:'Waitao', opts:['Waitao','Kaituna','Waikato','Whanganui']},
+  {marae:'Rōmai — Ngāi Te Rangi', line:'Ko ___ te marae', correct:'Rōmai', opts:['Rōmai','Te Whetū o te Rangi','Huria','Matapihi']},
+  {marae:'Rōmai — Ngāi Te Rangi', line:'Ko ___ te iwi', correct:'Ngāi Te Rangi', opts:['Ngāi Te Rangi','Ngāti Pūkenga','Ngāti Ranginui','Tainui']},
+  {marae:'Rōmai — Ngāi Te Rangi', line:'Ko ___ te hapū', correct:'Ngā Pōtiki', opts:['Ngā Pōtiki','Ngāi Tamarāwaho','Ngāi Te Ahi','Ngāti Kuku']},
+  {marae:'Rōmai — Ngāi Te Rangi', line:'Ko ___ te whare tipuna', correct:'Rongomainohorangi', opts:['Rongomainohorangi','Tamatea Pokaiwhenua','Ranginui','Hangarau']},
+];
+const HURIA_SET = [
+  {marae:'Huria — Ngāti Ranginui', line:'Ko ___ te waka', correct:'Takitimu', opts:['Takitimu','Mātaatua','Tainui','Te Arawa']},
+  {marae:'Huria — Ngāti Ranginui', line:'Ko ___ te maunga', correct:'Mauao', opts:['Mauao','Kopukairoa','Mangatawa','Ruapehu']},
+  {marae:'Huria — Ngāti Ranginui', line:'Ko ___ te awa', correct:'Kopurererua me Waikareao', opts:['Kopurererua me Waikareao','Waitao','Kaituna','Waikato']},
+  {marae:'Huria — Ngāti Ranginui', line:'Ko ___ te marae', correct:'Huria', opts:['Huria','Rōmai','Te Whetū o te Rangi','Hairini']},
+  {marae:'Huria — Ngāti Ranginui', line:'Ko ___ te iwi', correct:'Ngāti Ranginui', opts:['Ngāti Ranginui','Ngāti Pūkenga','Ngāi Te Rangi','Tainui']},
+  {marae:'Huria — Ngāti Ranginui', line:'Ko ___ te hapū', correct:'Ngāi Tamarāwaho', opts:['Ngāi Tamarāwaho','Ngā Pōtiki','Ngāi Te Ahi','Ngāti Kuku']},
+  {marae:'Huria — Ngāti Ranginui', line:'Ko ___ te whare tipuna', correct:'Tamatea Pokaiwhenua', opts:['Tamatea Pokaiwhenua','Rongomainohorangi','Ranginui','Hangarau']},
+];
+const SHARED_SET = [
+  {marae:'Te Pepeha Whānui o Tauranga Moana', line:'Ko ___ te maunga', correct:'Mauao', opts:['Mauao','Kopukairoa','Mangatawa','Ruapehu']},
+  {marae:'Te Pepeha Whānui o Tauranga Moana', line:'Ko ___ te moana', correct:'Te Awanui', opts:['Te Awanui','Waitao','Kaituna','Manukau']},
+  {marae:'Te Pepeha Whānui o Tauranga Moana', line:'Ko ___ te rohe', correct:'Tauranga Moana', opts:['Tauranga Moana','Hauraki','Whangārei','Rotorua']},
+];
+// Ngāpeke appears twice — consolidation weighting — while Rōmai and Huria are freshly introduced
+const WHAKAPAPA_BANK = [...NGAPEKE_SET, ...ROMAI_SET, ...HURIA_SET, ...NGAPEKE_SET, ...SHARED_SET];
+
+// Te Aho Matua: Te Ira Tangata / Te Ao Māori — ngā atua o te ao Māori
+const ATUA_BANK = [
+  {kupu:'Ranginui', emoji:'🌌', opts:['🌌','🌍','🌊','🌳']},
+  {kupu:'Papatūānuku', emoji:'🌍', opts:['🌍','🌌','🌊','🌬️']},
+  {kupu:'Tāne Mahuta', emoji:'🌳', opts:['🌳','🌊','🌬️','🌾']},
+  {kupu:'Tangaroa', emoji:'🌊', opts:['🌊','🌳','🌬️','🌾']},
+  {kupu:'Tāwhirimātea', emoji:'🌬️', opts:['🌬️','🌊','🌳','☀️']},
+  {kupu:'Rongo', emoji:'🌾', opts:['🌾','🌳','🌊','🌬️']},
+];
+
+// Maramataka — ngā rā o te wiki
+const DAYS = ['Rāhina','Rātū','Rāapa','Rāpare','Rāmere','Rāhoroi','Rātapu'];
+const MARAMATAKA_BANK = DAYS.map((d,i)=>({ day:d, correct: DAYS[(i+1)%7] }));
+
+const CATEGORY_ORDER = ['panui','tuhi','pangarau','whakapapa','atua','maramataka'];
+const POINTER_MAP = {
+  panui:{bank:PANUI_BANK, key:'pKupu'},
+  tuhi:{bank:TUHI_BANK, key:'pLetter'},
+  pangarau:{bank:MATHS_BANK, key:'pMaths'},
+  whakapapa:{bank:WHAKAPAPA_BANK, key:'pWhakapapa'},
+  atua:{bank:ATUA_BANK, key:'pAtua'},
+  maramataka:{bank:MARAMATAKA_BANK, key:'pMaramataka'},
+};
+const TAG_LABEL = {panui:'Pānui', tuhi:'Tuhituhi', pangarau:'Pāngarau', whakapapa:'Whakapapa', atua:'Ngā Atua', maramataka:'Maramataka'};
+const TAG_CLASS = {panui:'tag-panui', tuhi:'tag-tuhi', pangarau:'tag-pangarau', whakapapa:'tag-whakapapa', atua:'tag-atua', maramataka:'tag-maramataka'};
+const INTRO_LINE = {
+  panui:'Pānuitia te kōrero, kātahi ka whakautu i te pātai.',
+  tuhi:'Kōwhiria te kupu wā tika mō te rerenga.',
+  pangarau:'Tatauria, kātahi ka kōwhiri i te whakautu.',
+  whakapapa:'Whakaotia tō pepeha — Ngāpeke, Rōmai, me Huria.',
+  atua:'Ko wai tēnei atua, ā, he aha tōna taiao?',
+  maramataka:'Whakaarohia ngā rā o te wiki.',
+};
+
+/* ===================== STORAGE HELPERS ===================== */
+async function getVal(key, fallback){
+  try{ const raw = localStorage.getItem('ako_'+key); return raw !== null ? JSON.parse(raw) : fallback; }
+  catch(e){ return fallback; }
+}
+async function setVal(key, val){
+  try{ localStorage.setItem('ako_'+key, JSON.stringify(val)); }
+  catch(e){ console.error('storage error', e); }
+}
+function todayStr(){ const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function yesterdayStr(){ const d = new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function pick(bank, pointer, count){ const out=[]; for(let i=0;i<count;i++){ out.push(bank[(pointer+i)%bank.length]); } return out; }
+function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ===================== STATE ===================== */
+let profile = null;
+let progress = null;
+let todaySet = null;
+let stepIndex = 0;
+let stepScore = 0;
+
+const app = document.getElementById('app');
+
+function defaultProgress(){
+  return { streak:0, totalStars:0, completedDates:[], pKupu:0, pLetter:0, pMaths:0, pWhakapapa:0, pAtua:0, pMaramataka:0 };
+}
+
+async function init(){
+  profile = await getVal('profile', null);
+  progress = await getVal('progress', defaultProgress());
+  render();
+}
+
+function render(){
+  if(!profile){ renderOnboarding(); return; }
+  const done = progress.completedDates.includes(todayStr());
+  renderHome(done);
+}
+
+/* ---------- ONBOARDING ---------- */
+function renderOnboarding(){
+  app.innerHTML = `
+    <div class="card center">
+      <div class="mascot">🦉</div>
+      <div class="logo">Ako Kāinga</div>
+      <h1 class="greeting">Nau mai, haere mai!</h1>
+      <p class="subgreeting">He aha tō ingoa, e hoa?</p>
+      <input type="text" id="nameInput" placeholder="Tuhia tō ingoa..." maxlength="20" style="margin-bottom:16px;">
+      <button class="btn-primary" id="startBtn">Tīmata &rarr;</button>
+    </div>
+  `;
+  document.getElementById('startBtn').onclick = async () => {
+    const val = document.getElementById('nameInput').value.trim();
+    if(!val) return;
+    profile = { ingoa: val };
+    await setVal('profile', profile);
+    render();
+  };
+}
+
+/* ---------- HOME ---------- */
+function renderHome(doneToday){
+  const streak = progress.streak;
+  const trailFilled = streak % 7 === 0 && streak > 0 ? 7 : streak % 7;
+
+  app.innerHTML = `
+    <div class="card">
+      <div class="logo">Ako Kāinga</div>
+      <h1 class="greeting">Kia ora, ${escapeHtml(profile.ingoa)}!</h1>
+      <div class="mascot-row">
+        <div class="mascot">🦉</div>
+        <div class="bubble">Kei te tatari he mahi ngahau mōu — te pānui, te tuhituhi, te pāngarau, tō pepeha, ngā atua, me te maramataka!</div>
+      </div>
+
+      ${doneToday ? `
+        <div class="done-banner">
+          <div class="big">🌟</div>
+          <h3>Kua oti tō mahi o te rā!</h3>
+          <p>Ka kite anō āpōpō. Ka taea tonu e koe te tākaro.</p>
+        </div>
+      ` : ''}
+
+      <div class="trail-wrap">${trailSvg(trailFilled)}</div>
+
+      <div class="stat-row">
+        <div class="stat gold"><div class="num">${progress.streak}</div><div class="lbl">Rā Tonu</div></div>
+        <div class="stat teal"><div class="num">${progress.totalStars}</div><div class="lbl">Whetū</div></div>
+        <div class="stat purple"><div class="num">${progress.completedDates.length}</div><div class="lbl">Rā katoa</div></div>
+      </div>
+
+      <button class="btn-primary" id="goBtn">${doneToday ? 'Tākaro Anō' : 'Tīmata te Mahi'}</button>
+      <div class="settings-link"><span class="btn-ghost" id="resetLink">Panonia te ingoa</span></div>
+    </div>
+  `;
+
+  document.getElementById('goBtn').onclick = () => startSession(doneToday);
+  document.getElementById('resetLink').onclick = async () => {
+    profile = null;
+    await setVal('profile', null);
+    render();
+  };
+}
+
+function trailSvg(filled){
+  const pts = [[40,150],[110,90],[190,120],[260,60],[330,95],[400,40],[470,70]];
+  let path = `M${pts[0][0]},${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){ path += ` Q${(pts[i-1][0]+pts[i][0])/2},${pts[i-1][1]-10} ${pts[i][0]},${pts[i][1]}`; }
+  let stars = '';
+  pts.forEach((p,i)=>{
+    const lit = i < filled;
+    stars += `<circle cx="${p[0]}" cy="${p[1]}" r="16" fill="${lit ? 'var(--gold)' : 'var(--bg3)'}" stroke="${lit?'var(--gold)':'rgba(241,237,227,0.15)'}" stroke-width="2"/>`;
+    stars += `<text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-size="16" font-family="'Baloo 2'" fill="${lit?'#14161C':'var(--ink-dim)'}">${lit?'★':i+1}</text>`;
+  });
+  return `<svg class="trail-svg" viewBox="0 0 510 190" xmlns="http://www.w3.org/2000/svg">
+    <path d="${path}" fill="none" stroke="rgba(241,237,227,0.12)" stroke-width="4" stroke-linecap="round"/>
+    ${stars}
+  </svg>`;
+}
+
+/* ---------- SESSION FLOW ---------- */
+function startSession(practiceMode){
+  stepIndex = 0;
+  stepScore = 0;
+  panuiSubIndex = 0;
+  const ITEMS_PER_DAY = {panui:1, tuhi:3, pangarau:5, whakapapa:3, atua:2, maramataka:2};
+  const dayOffset = progress.completedDates.length % CATEGORY_ORDER.length;
+  const rotatedCats = CATEGORY_ORDER.map((_, i) => CATEGORY_ORDER[(dayOffset + i) % CATEGORY_ORDER.length]);
+  const groups = rotatedCats.map(cat => {
+    const count = ITEMS_PER_DAY[cat];
+    return pick(POINTER_MAP[cat].bank, progress[POINTER_MAP[cat].key], count).map(data => ({ kind:cat, data }));
+  });
+  const maxLen = Math.max(...groups.map(g => g.length));
+  todaySet = [];
+  for(let i=0; i<maxLen; i++){
+    groups.forEach(g => { if(g[i]) todaySet.push(g[i]); });
+  }
+  todaySet.practiceMode = practiceMode;
+  renderStep();
+}
+
+function renderStep(){
+  if(stepIndex >= todaySet.length){ renderComplete(); return; }
+  const step = todaySet[stepIndex];
+  if(step.kind === 'tuhi'){ renderTuhiStep(step.data); }
+  else if(step.kind === 'pangarau'){ renderMathsStep(step.data); }
+  else if(step.kind === 'maramataka'){ renderMaramatakaStep(step.data); }
+  else if(step.kind === 'whakapapa'){ renderWhakapapaStep(step.data); }
+  else if(step.kind === 'panui'){ renderPanuiStep(step.data); }
+  else { renderPictureMatch(step.kind, step.data); } // atua
+}
+
+function dotsHtml(){
+  let h = '<div class="progress-dots">';
+  for(let i=0;i<todaySet.length;i++){
+    h += `<div class="dot ${i===stepIndex?'active':(i<stepIndex?'filled':'')}"></div>`;
+  }
+  return h+'</div>';
+}
+const ENCOURAGE = ['Kia kaha!','Haere tonu!','Ka taea e koe!','Āta whakaaro!','Kei a koe te mana!','Anga whakamua!','Kia māia!','Whakamātauria!'];
+function tagHtml(kind){
+  const phrase = ENCOURAGE[Math.floor(Math.random()*ENCOURAGE.length)];
+  return `<div class="mini-mascot">🦉 <span>${phrase}</span></div><div class="center"><span class="kaupapa-tag ${TAG_CLASS[kind]}">${TAG_LABEL[kind]}</span></div><div class="intro-line">${INTRO_LINE[kind]}</div>`;
+}
+
+function renderPictureMatch(kind, item){
+  const opts = shuffle(item.opts);
+  app.innerHTML = `
+    <div class="card">
+      ${dotsHtml()}
+      ${tagHtml(kind)}
+      <div class="prompt-word">${item.kupu}</div>
+      <div class="options-grid">
+        ${opts.map(o=>`<button class="opt" data-v="${o}">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="fb"></div>
+    </div>
+  `;
+  bindOptions(item.emoji, item.kupu + ' = ');
+}
+
+let panuiSubIndex = 0;
+function renderPanuiStep(item){
+  const q = item.questions[panuiSubIndex];
+  const opts = shuffle(q.opts);
+  const isFirst = panuiSubIndex === 0;
+  app.innerHTML = `
+    <div class="card">
+      ${dotsHtml()}
+      ${tagHtml('panui')}
+      <div class="prompt-sub" style="font-size:17px; line-height:1.6; color:var(--ink); margin-bottom:14px; text-align:left;">${item.passage}</div>
+      ${!isFirst ? `<div class="prompt-sub" style="font-size:12px; color:var(--gold); font-weight:700; margin-bottom:8px;">Pātai ${panuiSubIndex+1} o ${item.questions.length}</div>` : ''}
+      <div class="prompt-word" style="font-size:20px;">${q.question}</div>
+      <div class="options-grid">
+        ${opts.map(o=>`<button class="opt text-opt" data-v="${escapeHtml(o)}">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="fb"></div>
+    </div>
+  `;
+  const onNext = () => {
+    if(panuiSubIndex < item.questions.length - 1){
+      panuiSubIndex++;
+      renderPanuiStep(item);
+    } else {
+      panuiSubIndex = 0;
+      stepIndex++;
+      renderStep();
+    }
+  };
+  const hasMoreQuestions = panuiSubIndex < item.questions.length - 1;
+  const nextLabel = hasMoreQuestions ? 'Pātai Whai Ake →' : (stepIndex < todaySet.length-1 ? 'Haere Tonu →' : 'Whakaoti →');
+  bindOptions(q.correct, '', null, onNext, nextLabel);
+}
+
+function renderTuhiStep(item){
+  const promptDisplay = item.sentence.replace('___', '_____').replace(/\*(.+?)\*/, '<span class="cue-word">$1</span>');
+  const plainSentence = item.sentence.replace(/\*(.+?)\*/g, '$1');
+  const opts = shuffle(item.opts);
+  app.innerHTML = `
+    <div class="card">
+      ${dotsHtml()}
+      ${tagHtml('tuhi')}
+      <div class="prompt-word" style="font-size:23px;">${promptDisplay}</div>
+      <div class="options-grid">
+        ${opts.map(o=>`<button class="opt text-opt" data-v="${escapeHtml(o)}">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="fb"></div>
+    </div>
+  `;
+  bindOptions(item.correct, '', plainSentence.replace('___', item.correct));
+}
+
+function numericOptions(correct, spread){
+  const pool = new Set([correct]);
+  let guard = 0;
+  while(pool.size < 4 && guard < 50){
+    const cand = Math.max(0, correct + Math.floor(Math.random()*(spread*2+1)) - spread);
+    pool.add(cand);
+    guard++;
+  }
+  return shuffle([...pool]);
+}
+
+function renderMathsStep(item){
+  let promptHtml, correct, opts, isTextOpt = false;
+
+  if(item.type === 'add2'){
+    promptHtml = `<div class="prompt-word">${item.a} + ${item.b} = ?</div>`;
+    correct = item.a + item.b;
+    opts = numericOptions(correct, 6);
+  } else if(item.type === 'subtract'){
+    promptHtml = `<div class="prompt-word">${item.a} − ${item.b} = ?</div>`;
+    correct = item.a - item.b;
+    opts = numericOptions(correct, 6);
+  } else if(item.type === 'multiply'){
+    promptHtml = `<div class="prompt-word">${item.a} × ${item.b} = ?</div>`;
+    correct = item.a * item.b;
+    opts = numericOptions(correct, 8);
+  } else if(item.type === 'skip'){
+    promptHtml = `<div class="prompt-word" style="font-size:28px;">${item.seq.join('  ,  ')}</div><div class="prompt-sub">He aha te tau e ngaro ana?</div>`;
+    correct = item.correct;
+    opts = numericOptions(correct, 8);
+  } else if(item.type === 'numword'){
+    promptHtml = `<div class="prompt-word">${item.n}</div><div class="prompt-sub">He aha te kupu mō tēnei tau?</div>`;
+    correct = reoNumber(item.n);
+    isTextOpt = true;
+    const pool = new Set([item.n]);
+    let guard = 0;
+    while(pool.size < 4 && guard < 50){ pool.add(Math.max(1, item.n + Math.floor(Math.random()*21) - 10)); guard++; }
+    opts = shuffle([...pool]).map(n => ({label: reoNumber(n), sub: n}));
+  } else { // word problem
+    promptHtml = `<div class="prompt-sub" style="font-size:17px; line-height:1.6; color:var(--ink); text-align:left; margin-bottom:4px;">${item.text}</div>`;
+    correct = item.answer;
+    opts = numericOptions(correct, 8);
+  }
+
+  const optionsHtml = isTextOpt
+    ? opts.map(o => `<button class="opt text-opt" data-v="${escapeHtml(o.label)}">${o.label}<small>${o.sub}</small></button>`).join('')
+    : opts.map(o => `<button class="opt" data-v="${o}">${o}<small>${reoNumber(o)}</small></button>`).join('');
+
+  app.innerHTML = `
+    <div class="card">
+      ${dotsHtml()}
+      ${tagHtml('pangarau')}
+      ${promptHtml}
+      <div class="options-grid">${optionsHtml}</div>
+      <div class="feedback" id="fb"></div>
+    </div>
+  `;
+  bindOptions(correct, '');
+}
+
+function renderMaramatakaStep(item){
+  const distractors = shuffle(DAYS.filter(d => d!==item.correct && d!==item.day)).slice(0,3);
+  const opts = shuffle([item.correct, ...distractors]);
+  app.innerHTML = `
+    <div class="card">
+      ${dotsHtml()}
+      ${tagHtml('maramataka')}
+      <div class="prompt-word" style="font-size:28px;">Ko ${item.day} tēnei rā.</div>
+      <div class="prompt-sub">Ko tēhea te rā e whai ake?</div>
+      <div class="options-grid">
+        ${opts.map(o=>`<button class="opt text-opt" data-v="${o}">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="fb"></div>
+    </div>
+  `;
+  bindOptions(item.correct, '');
+}
+
+function renderWhakapapaStep(item){
+  const promptDisplay = item.line.replace('___', '_____');
+  const opts = shuffle(item.opts);
+  app.innerHTML = `
+    <div class="card">
+      ${dotsHtml()}
+      ${tagHtml('whakapapa')}
+      <div class="prompt-sub" style="margin-bottom:2px; font-weight:700; color:var(--gold);">${item.marae}</div>
+      <div class="prompt-word" style="font-size:26px;">${promptDisplay}</div>
+      <div class="options-grid">
+        ${opts.map(o=>`<button class="opt text-opt" data-v="${escapeHtml(o)}">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="fb"></div>
+    </div>
+  `;
+  bindOptions(item.correct, '', item.line.replace('___', item.correct));
+}
+
+function bindOptions(correctVal, prefix, fullSentenceOverride, onNext, nextLabel){
+  const buttons = Array.from(document.querySelectorAll('.opt'));
+  const fb = document.getElementById('fb');
+  buttons.forEach(btn=>{
+    btn.onclick = () => {
+      buttons.forEach(b=>b.classList.add('disabled'));
+      const val = btn.getAttribute('data-v');
+      const isCorrect = String(val) === String(correctVal);
+      if(isCorrect){
+        btn.classList.add('correct');
+        fb.textContent = '🦉 ' + praise();
+        fb.className = 'feedback ok';
+        stepScore++;
+      } else {
+        btn.classList.add('wrong');
+        const match = buttons.find(b=>String(b.getAttribute('data-v'))===String(correctVal));
+        if(match) match.classList.add('correct');
+        fb.textContent = '🦉 Aroha mai, ko te whakautu tika: ' + (fullSentenceOverride || (prefix + correctVal));
+        fb.className = 'feedback no';
+      }
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'btn-primary next-btn';
+      nextBtn.textContent = nextLabel || (stepIndex < todaySet.length-1 ? 'Haere Tonu →' : 'Whakaoti →');
+      nextBtn.onclick = onNext || (() => { stepIndex++; renderStep(); });
+      document.querySelector('.card').appendChild(nextBtn);
+    };
+  });
+}
+
+function praise(){
+  const opts = ['Ka pai!','Tino pai!','Ka mau te wehi!','Ātaahua!','Pai rawa atu!','Miharo!','Angitū!'];
+  return opts[Math.floor(Math.random()*opts.length)];
+}
+
+/* ---------- COMPLETE ---------- */
+async function renderComplete(){
+  const practiceMode = todaySet.practiceMode;
+  const starsWon = stepScore;
+  const total = todaySet.reduce((sum, step) => sum + (step.kind === 'panui' ? step.data.questions.length : 1), 0);
+
+  if(!practiceMode){
+    todaySet.forEach(step => {
+      const map = POINTER_MAP[step.kind];
+      progress[map.key] = (progress[map.key] + 1) % map.bank.length;
+    });
+    progress.totalStars += starsWon;
+    if(progress.completedDates.includes(yesterdayStr())){
+      progress.streak += 1;
+    } else {
+      progress.streak = 1;
+    }
+    progress.completedDates.push(todayStr());
+    await setVal('progress', progress);
+  }
+
+  app.innerHTML = `
+    <div class="card center">
+      <div class="mascot">🦉</div>
+      <div class="stars-earned">${'⭐'.repeat(Math.max(1,starsWon))}</div>
+      <h2>${practiceMode ? 'Ka pai te tākaro!' : 'Kua oti te mahi o te rā!'}</h2>
+      <p class="muted">${starsWon} o ngā ${total} i tika i a koe.</p>
+      <button class="btn-primary" id="homeBtn" style="margin-top:14px;">Hoki ki te Kāinga</button>
+    </div>
+  `;
+  document.getElementById('homeBtn').onclick = render;
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+init();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').catch(e => console.log('SW failed', e));
+  });
+}
+</script>
+</body>
+</html>
